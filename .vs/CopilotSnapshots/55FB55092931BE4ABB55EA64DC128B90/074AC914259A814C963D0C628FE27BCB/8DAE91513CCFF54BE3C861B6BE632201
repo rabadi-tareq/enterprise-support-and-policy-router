@@ -1,0 +1,14 @@
+﻿<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAspireHost>true</IsAspireHost>
+    <UserSecretsId>supportrouter-apphost</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.SqlServer" />
+    <ProjectReference Include="..\SupportRouter.Api\SupportRouter.Api.csproj" />
+  </ItemGroup>
+
+</Project>

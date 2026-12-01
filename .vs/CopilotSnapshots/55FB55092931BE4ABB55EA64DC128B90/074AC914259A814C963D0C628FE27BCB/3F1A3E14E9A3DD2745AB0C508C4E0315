@@ -1,0 +1,48 @@
+﻿@host = http://localhost:5178
+@userId = demo-user
+
+### 1. Seed the sample policies (required once, needs the embedding model, e.g. Ollama nomic-embed-text)
+POST {{host}}/api/knowledge/ingest
+
+### 2. Create a session
+# @name createSession
+POST {{host}}/api/sessions
+Content-Type: application/json
+
+{ "userId": "{{userId}}" }
+
+###
+@sessionId = {{createSession.response.body.sessionId}}
+
+### 3a. Billing question - Coordinator hands off to Billing
+POST {{host}}/api/sessions/{{sessionId}}/messages
+Content-Type: application/json
+
+{ "userId": "{{userId}}", "message": "I was charged twice on my latest invoice. How do refunds work?" }
+
+### 3b. Follow-up stays with Billing (no new handoff)
+POST {{host}}/api/sessions/{{sessionId}}/messages
+Content-Type: application/json
+
+{ "userId": "{{userId}}", "message": "How long does a credit take to appear?" }
+
+### 3c. Topic change - returns via the Coordinator to Compliance
+POST {{host}}/api/sessions/{{sessionId}}/messages
+Content-Type: application/json
+
+{ "userId": "{{userId}}", "message": "What is your data retention policy for HIPAA records?" }
+
+### 3d. Technical question
+POST {{host}}/api/sessions/{{sessionId}}/messages
+Content-Type: application/json
+
+{ "userId": "{{userId}}", "message": "Our API calls return 429 and webhooks are timing out." }
+
+### 3e. Out-of-corpus question - expect the "no verified documentation" fallback
+POST {{host}}/api/sessions/{{sessionId}}/messages
+Content-Type: application/json
+
+{ "userId": "{{userId}}", "message": "What is your policy on quantum encryption escrow?" }
+
+### 4. Conversation history and handoff audit trail
+GET {{host}}/api/sessions/{{sessionId}}/history?userId={{userId}}

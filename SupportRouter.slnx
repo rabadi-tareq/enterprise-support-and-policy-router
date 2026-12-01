@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SupportRouter.Agents/SupportRouter.Agents.csproj" />
+    <Project Path="src/SupportRouter.Api/SupportRouter.Api.csproj" />
+    <Project Path="src/SupportRouter.AppHost/SupportRouter.AppHost.csproj" />
+    <Project Path="src/SupportRouter.Contracts/SupportRouter.Contracts.csproj" />
+    <Project Path="src/SupportRouter.Knowledge/SupportRouter.Knowledge.csproj" />
+    <Project Path="src/SupportRouter.Orchestration/SupportRouter.Orchestration.csproj" />
+    <Project Path="src/SupportRouter.Persistence/SupportRouter.Persistence.csproj" />
+    <Project Path="src/SupportRouter.ServiceDefaults/SupportRouter.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SupportRouter.Tests/SupportRouter.Tests.csproj" />
+  </Folder>
+</Solution>
